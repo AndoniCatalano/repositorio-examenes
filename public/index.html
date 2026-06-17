@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Repositorio de Exámenes</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Iconos Material Icons -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
 </head>
 <body>
@@ -14,6 +13,11 @@
         <div class="header-container">
             <h1><span class="material-icons-outlined">auto_stories</span> Repositorio de Exámenes</h1>
             <p>Tus parciales organizados de forma automática</p>
+            
+            <div class="search-wrapper">
+                <span class="material-icons-outlined search-icon">search</span>
+                <input type="text" id="buscador" placeholder="Buscar materia por nombre..." autocomplete="off">
+            </div>
         </div>
     </header>
 
@@ -28,25 +32,29 @@
     </footer>
 
     <script>
+        // Guardamos las tarjetas globalmente para poder filtrarlas eficientemente
+        let tarjetasMaterias = [];
+
         async function cargarMaterias() {
             try {
-                // Petición a la Serverless Function de Netlify
                 const response = await fetch('/.netlify/functions/obtenerMaterias');
                 const datos = await response.json();
                 
                 const grid = document.getElementById('materias-grid');
-                grid.innerHTML = ''; // Limpiamos el cargando
+                grid.innerHTML = ''; 
 
                 if (Object.keys(datos).length === 0) {
                     grid.innerHTML = '<p class="no-data">No se encontraron materias. Recordá crear las carpetas dentro de "public/materias/".</p>';
                     return;
                 }
 
-                // Recorremos el objeto con las materias
                 for (const [materia, examenes] of Object.entries(datos)) {
                     const nombreLimpio = materia.replace(/_/g, ' ');
                     const card = document.createElement('div');
                     card.className = 'materia-card';
+                    
+                    // Guardamos el nombre de la materia en minúsculas en un atributo de datos (dataset) para el filtro
+                    card.dataset.materia = nombreLimpio.toLowerCase();
 
                     let listaExamenesHTML = '';
                     if (examenes.length === 0) {
@@ -54,7 +62,6 @@
                     } else {
                         listaExamenesHTML = '<ul class="lista-examenes">';
                         examenes.forEach(examen => {
-                            // Codificamos la URL para evitar problemas con espacios o acentos
                             const rutaArchivo = `/materias/${encodeURIComponent(materia)}/${encodeURIComponent(examen)}`;
                             const examenLimpio = examen.split('.')[0].replace(/_/g, ' ');
 
@@ -80,11 +87,34 @@
                         </div>
                     `;
                     grid.appendChild(card);
+                    
+                    // Almacenamos la referencia de la tarjeta creada en nuestro array global
+                    tarjetasMaterias.push(card);
                 }
+
+                // Escuchar el evento de escritura en la barra de búsqueda
+                document.getElementById('buscador').addEventListener('input', filtrarMaterias);
+
             } catch (error) {
                 console.error("Error al cargar:", error);
                 document.getElementById('materias-grid').innerHTML = '<p class="no-data">Error al conectar con el servidor.</p>';
             }
+        }
+
+        // Función lógica para ocultar o mostrar tarjetas según lo que se escriba
+        function filtrarMaterias(evento) {
+            const textoBusqueda = evento.target.value.toLowerCase().trim();
+
+            tarjetasMaterias.forEach(card => {
+                const nombreMateria = card.dataset.materia;
+                
+                // Si el nombre de la materia incluye el texto buscado, se muestra; si no, se oculta
+                if (nombreMateria.includes(textoBusqueda)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
         }
 
         document.addEventListener('DOMContentLoaded', cargarMaterias);
