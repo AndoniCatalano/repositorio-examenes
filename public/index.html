@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio de Exámenes</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1><span class="material-icons-outlined">auto_stories</span> Repositorio de Exámenes</h1>
+            <p>Tus parciales organizados de forma automática</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="materias-grid" class="grid-materias">
+            <div class="loading">Cargando asignaturas...</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Repositorio de Exámenes - FI</p>
+    </footer>
+
+    <script>
+        async function cargarMaterias() {
+            try {
+                // Petición a la Serverless Function de Netlify
+                const response = await fetch('/.netlify/functions/obtenerMaterias');
+                const datos = await response.json();
+                
+                const grid = document.getElementById('materias-grid');
+                grid.innerHTML = ''; // Limpiamos el cargando
+
+                if (Object.keys(datos).length === 0) {
+                    grid.innerHTML = '<p class="no-data">No se encontraron materias. Recordá crear las carpetas dentro de "public/materias/".</p>';
+                    return;
+                }
+
+                // Recorremos el objeto con las materias
+                for (const [materia, examenes] of Object.entries(datos)) {
+                    const nombreLimpio = materia.replace(/_/g, ' ');
+                    const card = document.createElement('div');
+                    card.className = 'materia-card';
+
+                    let listaExamenesHTML = '';
+                    if (examenes.length === 0) {
+                        listaExamenesHTML = '<p class="sin-examenes">No hay parciales cargados aún.</p>';
+                    } else {
+                        listaExamenesHTML = '<ul class="lista-examenes">';
+                        examenes.forEach(examen => {
+                            // Codificamos la URL para evitar problemas con espacios o acentos
+                            const rutaArchivo = `/materias/${encodeURIComponent(materia)}/${encodeURIComponent(examen)}`;
+                            const examenLimpio = examen.split('.')[0].replace(/_/g, ' ');
+
+                            listaExamenesHTML += `
+                                <li>
+                                    <a href="${rutaArchivo}" target="_blank">
+                                        <span class="material-icons-outlined">description</span>
+                                        ${examenLimpio}
+                                    </a>
+                                </li>
+                            `;
+                        });
+                        listaExamenesHTML += '</ul>';
+                    }
+
+                    card.innerHTML = `
+                        <div class="materia-header">
+                            <span class="material-icons-outlined icon-folder">folder</span>
+                            <h2>${nombreLimpio}</h2>
+                        </div>
+                        <div class="materia-body">
+                            ${listaExamenesHTML}
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            } catch (error) {
+                console.error("Error al cargar:", error);
+                document.getElementById('materias-grid').innerHTML = '<p class="no-data">Error al conectar con el servidor.</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', cargarMaterias);
+    </script>
+</body>
+</html>
