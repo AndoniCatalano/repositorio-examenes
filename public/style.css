@@ -1,13 +1,15 @@
 :root {
-    --bg-main: #f4f6f9;
+    --bg-main: #f0f4f9;
     --bg-card: #ffffff;
     --text-primary: #1e293b;
     --text-secondary: #64748b;
-    --accent: #4f46e5;
-    --accent-hover: #eef2ff;
+    --accent: #6366f1; /* Violeta/Índigo enérgico y divertido */
+    --accent-light: #e0e7ff;
     --border-color: #e2e8f0;
-    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.03);
+    --shadow-md: 0 10px 25px -5px rgba(99, 102, 241, 0.12), 0 8px 16px -8px rgba(99, 102, 241, 0.12);
 }
 
 * {
@@ -20,98 +22,177 @@ body {
     font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-main);
     color: var(--text-primary);
-    line-height: 1.6;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    min-height: 100vh;
 }
 
-/* Encabezado */
+/* Header estilizado y moderno */
 header {
-    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 50%, #6366f1 100%);
     color: white;
-    padding: 3rem 1rem;
+    padding: 3.5rem 1.5rem;
     text-align: center;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    box-shadow: 0 10px 30px rgba(67, 56, 202, 0.15);
 }
 
-.header-container h1 {
-    font-size: 2.2rem;
-    font-weight: 700;
+.logo-area {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    margin-bottom: 0.4rem;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
 }
 
-.header-container p {
-    color: #94a3b8;
-    font-size: 1rem;
+.main-logo {
+    font-size: 2.6rem;
+    color: #fca5a5; /* Rosa/coral pastel divertido */
+}
+
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: #c7d2fe;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
     font-weight: 400;
 }
 
-/* Layout */
+/* Caja de citas motivacionales */
+.quote-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.quote-container span {
+    color: #fca5a5;
+    font-size: 1.5rem;
+}
+
+#cita-motivacional {
+    font-size: 0.95rem;
+    color: #f1f5f9;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* La Barra de Búsqueda (¡Ahora sí centrada y gigante!) */
+.search-wrapper {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.search-wrapper .search-icon {
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 1.5rem;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 1rem 1.5rem 1rem 3.2rem;
+    font-size: 1.05rem;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    background-color: white;
+    color: #0f172a;
+    outline: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-wrapper input:focus {
+    border-color: #fca5a5;
+    transform: scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.search-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+/* Contenedor Grid */
 .container {
     max-width: 1140px;
     width: 100%;
-    margin: 2.5rem auto;
+    margin: 3rem auto;
     padding: 0 1.5rem;
     flex: 1;
 }
 
 .grid-materias {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
 }
 
-/* Tarjetas */
+/* Tarjetas Divertidas y Amigables */
 .materia-card {
     background-color: var(--bg-card);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-sm);
     overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .materia-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.08);
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-light);
 }
 
 .materia-header {
-    background-color: #f8fafc;
-    padding: 1.25rem;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    padding: 1.5rem;
     border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.8rem;
 }
 
 .icon-folder {
     color: #f59e0b;
-    font-size: 1.8rem;
+    font-size: 2rem;
 }
 
 .materia-header h2 {
-    font-size: 1.15rem;
-    font-weight: 600;
+    font-size: 1.25rem;
+    font-weight: 700;
     color: var(--text-primary);
 }
 
 .materia-body {
-    padding: 1.25rem;
+    padding: 1.5rem;
 }
 
-/* Links a exámenes */
+/* Botones/Enlaces de Exámenes */
 .lista-examenes {
     list-style: none;
 }
 
 .lista-examenes li {
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.8rem;
 }
 
 .lista-examenes li:last-child {
@@ -121,88 +202,75 @@ header {
 .lista-examenes a {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    color: var(--text-secondary);
+    gap: 0.7rem;
+    color: #475569;
     text-decoration: none;
-    padding: 0.65rem 0.85rem;
-    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-md);
     background-color: #f8fafc;
-    border: 1px solid transparent;
+    border: 1px solid #f1f5f9;
     transition: all 0.2s ease;
     font-size: 0.95rem;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-.lista-examenes a span {
-    color: var(--accent);
-    font-size: 1.25rem;
+.lista-examenes a .file-icon {
+    color: #ef4444; /* Ícono de PDF rojo identificativo */
+    font-size: 1.4rem;
 }
 
 .lista-examenes a:hover {
     color: var(--accent);
-    background-color: var(--accent-hover);
-    border-color: #cbd5e1;
+    background-color: var(--accent-light);
+    border-color: #c7d2fe;
+    transform: translateX(4px);
 }
 
-/* Estados */
-.loading, .no-data, .sin-examenes {
+/* Feedback de Carga y Vacío */
+.loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--text-secondary);
+}
+
+.loading p {
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.spin {
+    font-size: 2.5rem;
+    color: var(--accent);
+    animation: rotation 1.5s infinite linear;
+}
+
+@keyframes rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.no-data, .sin-examenes {
     color: var(--text-secondary);
     font-style: italic;
     font-size: 0.95rem;
 }
 
-.loading, .no-data {
+.no-data {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 4rem 2rem;
+    padding: 5rem 2rem;
 }
 
-/* Footer */
+/* Footer moderno */
 footer {
     text-align: center;
-    padding: 1.5rem;
+    padding: 2rem;
     background-color: #0f172a;
-    color: #64748b;
-    font-size: 0.85rem;
-    margin-top: auto;
-}
-
-.search-wrapper {
-    position: relative;
-    max-width: 450px;
-    margin: 1.5rem auto 0 auto;
-    width: 100%;
-}
-
-.search-wrapper .search-icon {
-    position: absolute;
-    left: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
     color: #94a3b8;
-    pointer-events: none;
-}
-
-.search-wrapper input {
-    width: 100%;
-    padding: 0.75rem 1rem 0.75rem 2.8rem;
-    font-size: 1rem;
-    border-radius: 50px; /* Bordes completamente redondeados */
-    border: 1px solid #334155;
-    background-color: #1e293b;
-    color: white;
-    outline: none;
-    transition: all 0.25s ease;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* Efecto focus al hacer clic en el buscador */
-.search-wrapper input:focus {
-    border-color: #818cf8;
-    background-color: #0f172a;
-    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.3);
-}
-
-.search-wrapper input::placeholder {
-    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-top-left-radius: 24px;
+    border-top-right-radius: 24px;
 }
