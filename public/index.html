@@ -11,32 +11,62 @@
 
     <header>
         <div class="header-container">
-            <h1><span class="material-icons-outlined">auto_stories</span> Repositorio de Exámenes</h1>
-            <p>Tus parciales organizados de forma automática</p>
+            <div class="logo-area">
+                <span class="material-icons-outlined main-logo">auto_stories</span>
+                <h1>Repositorio de Exámenes</h1>
+            </div>
+            <p class="subtitle">Tus parciales organizados de forma automática ✨</p>
             
+            <div class="quote-container">
+                <span class="material-icons-outlined">format_quote</span>
+                <p id="cita-motivacional">"Cargando inspiración para hoy..."</p>
+            </div>
+
             <div class="search-wrapper">
                 <span class="material-icons-outlined search-icon">search</span>
-                <input type="text" id="buscador" placeholder="Buscar materia por nombre..." autocomplete="off">
+                <input type="text" id="buscador" placeholder="¿Qué materia estás buscando hoy?..." autocomplete="off">
             </div>
         </div>
     </header>
 
     <main class="container">
         <div id="materias-grid" class="grid-materias">
-            <div class="loading">Cargando asignaturas...</div>
+            <div class="loading">
+                <span class="material-icons-outlined spin">sync</span>
+                <p>Buscando tus asignaturas...</p>
+            </div>
         </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 Repositorio de Exámenes - FI</p>
+        <p>Hecho con ❤️ para salvar el cuatrimestre — 2026</p>
     </footer>
 
     <script>
-        // Guardamos las tarjetas globalmente para poder filtrarlas eficientemente
+        // Array de frases motivacionales académicas/famosas
+        const citas = [
+            { texto: "No te preocupes por tus dificultades en matemáticas. Te aseguro que las mías son aún mayores.", autor: "Albert Einstein" },
+            { texto: "El genio es 1% talento y 99% trabajo duro.", autor: "Albert Einstein" },
+            { texto: "Si estás pasando por un mal momento, sigue adelante.", autor: "Winston Churchill" },
+            { texto: "Siempre parece imposible hasta que se hace.", autor: "Nelson Mandela" },
+            { texto: "Nuestra mayor gloria no es no caer nunca, sino levantarnos cada vez que caemos.", autor: "Confucio" },
+            { texto: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", autor: "Robert Collier" },
+            { texto: "La paciencia, la persistencia y la transpiración hacen una combinación imbatible para el éxito.", autor: "Napoleon Hill" },
+            { texto: "Tus mejores profesores son tus mayores errores.", autor: "Ralph Waldo Emerson" }
+        ];
+
+        // Función para mostrar una cita aleatoria
+        function mostrarCitaAleatoria() {
+            const citaAleatoria = citas[Math.floor(Math.random() * citas.length)];
+            document.getElementById('cita-motivacional').innerHTML = `"${citaAleatoria.texto}" — <strong>${citaAleatoria.autor}</strong>`;
+        }
+
         let tarjetasMaterias = [];
 
         async function cargarMaterias() {
             try {
+                mostrarCitaAleatoria(); // Mostrar la frase al entrar
+
                 const response = await fetch('/.netlify/functions/obtenerMaterias');
                 const datos = await response.json();
                 
@@ -44,7 +74,7 @@
                 grid.innerHTML = ''; 
 
                 if (Object.keys(datos).length === 0) {
-                    grid.innerHTML = '<p class="no-data">No se encontraron materias. Recordá crear las carpetas dentro de "public/materias/".</p>';
+                    grid.innerHTML = '<p class="no-data">No se encontraron materias aún. ¡Crea carpetas en public/materias/!</p>';
                     return;
                 }
 
@@ -52,13 +82,11 @@
                     const nombreLimpio = materia.replace(/_/g, ' ');
                     const card = document.createElement('div');
                     card.className = 'materia-card';
-                    
-                    // Guardamos el nombre de la materia en minúsculas en un atributo de datos (dataset) para el filtro
                     card.dataset.materia = nombreLimpio.toLowerCase();
 
                     let listaExamenesHTML = '';
                     if (examenes.length === 0) {
-                        listaExamenesHTML = '<p class="sin-examenes">No hay parciales cargados aún.</p>';
+                        listaExamenesHTML = '<p class="sin-examenes">No hay parciales cargados todavía.</p>';
                     } else {
                         listaExamenesHTML = '<ul class="lista-examenes">';
                         examenes.forEach(examen => {
@@ -68,7 +96,7 @@
                             listaExamenesHTML += `
                                 <li>
                                     <a href="${rutaArchivo}" target="_blank">
-                                        <span class="material-icons-outlined">description</span>
+                                        <span class="material-icons-outlined file-icon">picture_as_pdf</span>
                                         ${examenLimpio}
                                     </a>
                                 </li>
@@ -79,7 +107,7 @@
 
                     card.innerHTML = `
                         <div class="materia-header">
-                            <span class="material-icons-outlined icon-folder">folder</span>
+                            <span class="material-icons-outlined icon-folder">folder_open</span>
                             <h2>${nombreLimpio}</h2>
                         </div>
                         <div class="materia-body">
@@ -87,33 +115,22 @@
                         </div>
                     `;
                     grid.appendChild(card);
-                    
-                    // Almacenamos la referencia de la tarjeta creada en nuestro array global
                     tarjetasMaterias.push(card);
                 }
 
-                // Escuchar el evento de escritura en la barra de búsqueda
                 document.getElementById('buscador').addEventListener('input', filtrarMaterias);
 
             } catch (error) {
-                console.error("Error al cargar:", error);
-                document.getElementById('materias-grid').innerHTML = '<p class="no-data">Error al conectar con el servidor.</p>';
+                console.error(error);
+                document.getElementById('materias-grid').innerHTML = '<p class="no-data">Error al conectar con las materias.</p>';
             }
         }
 
-        // Función lógica para ocultar o mostrar tarjetas según lo que se escriba
         function filtrarMaterias(evento) {
             const textoBusqueda = evento.target.value.toLowerCase().trim();
-
             tarjetasMaterias.forEach(card => {
                 const nombreMateria = card.dataset.materia;
-                
-                // Si el nombre de la materia incluye el texto buscado, se muestra; si no, se oculta
-                if (nombreMateria.includes(textoBusqueda)) {
-                    card.style.display = "block";
-                } else {
-                    card.style.display = "none";
-                }
+                card.style.display = nombreMateria.includes(textoBusqueda) ? "block" : "none";
             });
         }
 
